@@ -63,194 +63,201 @@
 -->
 <!doctype html>
 <html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartWeb Informática</title>
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SmartWeb Informática</title>
+    <link rel="stylesheet" href="CSS/estilo.css" />
+  </head>
 
-  <link rel="stylesheet" href="CSS/estilo.css" />
-</head>
+  <body>
+    <div id="topo">
+      <div class="topo-conteudo">
+        <div class="topo-imagem">
+          <img src="IMG/logo.png" width="40" height="40" alt="Logo SmartWeb" />
+        </div>
 
-<body bgcolor="white">
-  <div id="topo">
-    <div class="topo-conteudo">
-      <div class="topo-imagem">
-        <img src="IMG/logo.png" width="40" height="40" alt="Logo SmartWeb" />
-      </div>
-
-      <div class="logo">
-        <span><b>SmartWeb</b></span><br />
-        <font size="1" color="#5d8fbf">INFORMÁTICA E REDES</font>
-      </div>
-      <div class="topo-pedido" onclick="mostraAba('produtos')" style="color: #3b7fc0; cursor: pointer">
-        Meu pedido (<span id="qtd">0</span>)
-      </div>
-    </div>
-  </div>
-  <div id="menu">
-    <div class="aba" onclick="mostraAba('empresa')">A empresa</div>
-    <div class="aba" onclick="mostraAba('produtos')">Produtos</div>
-    <div class="aba" onclick="mostraAba('contato')">Contato</div>
-    <div class="aba" onclick="mostraAba('faq')">Perguntas frequentes</div>
-  </div>
-  <br /><br /><br /><br />
-
-  <!-- EMPRESA -->
-  <div id="empresa">
-    <marquee>
-      <font color="red" class="piscar">*** PROMOÇÃO IMPERDÍVEL ***</font>
-    </marquee>
-    <font size="1" color="#ccc">LOJA DE INFORMÁTICA E INFRAESTRUTURA DE REDE</font>
-    <h1>Equipamento certo para a sua empresa funcionar amanhã cedo.</h1>
-    <br />
-    <font color="#bbb">A SmartWeb vende computadores, redes e proteção de dados para pequenas
-      e médias empresas. Indicamos o que o seu negócio usa de verdade e
-      deixamos o resto de fora.</font>
-    <br /><br />
-    <div class="acoes-empresa">
-      <div class="botao" onclick="mostraAba('produtos')">Ver produtos</div>
-
-      <div class="botao" style="background: #fff; color: #ffeb3b; border: 1px solid #ffeb3b"
-        onclick="mostraAba('contato')">
-        Pedir orçamento
+        <div class="logo">
+          <span><b>SmartWeb</b></span
+          ><br />
+          <span class="logo-subtitulo">INFORMÁTICA E REDES</span>
+        </div>
+        <div class="topo-pedido" onclick="mostraAba('produtos')">
+          Meu pedido (<span id="qtd">0</span>)
+        </div>
       </div>
     </div>
-    <br /><br /><br />
+    <div id="menu">
+      <div class="aba" onclick="mostraAba('empresa')">A empresa</div>
+      <div class="aba" onclick="mostraAba('produtos')">Produtos</div>
+      <div class="aba" onclick="mostraAba('contato')">Contato</div>
+      <div class="aba" onclick="mostraAba('faq')">Perguntas frequentes</div>
+    </div>
+    <br /><br /><br /><br />
 
-    <div class="switch-painel">
-      <div class="switch-portas">
-        <span></span><span></span><span></span><span></span> <span></span><span></span><span></span><span></span>
-        <span></span><span></span><span></span><span></span> <span></span><span></span><span></span><span></span>
-        <span></span><span></span><span></span><span></span>
-        <span></span><span></span><span></span><span></span>
+    <!-- EMPRESA -->
+    <div id="empresa">
+      <div class="promocao-faixa">
+        <span class="promocao-texto">*** PROMOÇÃO IMPERDÍVEL ***</span>
+      </div>
+      <span class="texto-institucional"
+        >LOJA DE INFORMÁTICA E INFRAESTRUTURA DE REDE</span
+      >
+      <h1>Equipamento certo para a sua empresa funcionar amanhã cedo.</h1>
+      <br />
+      <span class="texto-descricao"
+        >A SmartWeb vende computadores, redes e proteção de dados para pequenas
+        e médias empresas. Indicamos o que o seu negócio usa de verdade e
+        deixamos o resto de fora.</span
+      >
+      <br /><br />
+      <div class="acoes-empresa">
+        <div class="botao" onclick="mostraAba('produtos')">Ver produtos</div>
+
+        <div class="botao botao-orcamento" onclick="mostraAba('contato')">
+          Pedir orçamento
+        </div>
+      </div>
+      <br /><br /><br />
+
+      <div class="switch-painel">
+        <div class="switch-portas">
+          <span></span><span></span><span></span><span></span> <span></span
+          ><span></span><span></span><span></span> <span></span><span></span
+          ><span></span><span></span> <span></span><span></span><span></span
+          ><span></span> <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </div>
+
+        <div class="switch-legenda">
+          <span>SWITCH GERENCIÁVEL 24 PORTAS</span>
+          <span>GIGABIT - VLAN</span>
+        </div>
       </div>
 
-      <div class="switch-legenda">
-        <span>SWITCH GERENCIÁVEL 24 PORTAS</span>
-        <span>GIGABIT - VLAN</span>
-      </div>
+      <table class="tabela-empresa">
+        <tr>
+          <td class="tabela-rotulo">
+            <span class="texto-rotulo">QUEM SOMOS</span>
+          </td>
+          <td>
+            A SmartWeb é uma loja de informática voltada ao comércio e aos
+            escritórios. Vendemos pela internet e também montamos a rede interna
+            do cliente, do cabo ao backup.<br /><br />
+            <span class="texto-claro"
+              >Trabalhamos com linhas para empresas (SMB), que trazem controle
+              de banda, segmentação por VLAN e garantia de balcão. Equipamento
+              doméstico fica fora do catálogo de redes.</span
+            >
+          </td>
+        </tr>
+        <tr>
+          <td class="tabela-rotulo">
+            <span class="texto-rotulo">O QUE VENDEMOS</span>
+          </td>
+          <td>
+            <table class="tabela-categorias">
+              <tr>
+                <td>
+                  <h1>Computadores e notebooks</h1>
+                  Máquinas de trabalho para balcão, escritório e home office,
+                  com monitor e mini PC.
+                </td>
+                <td>
+                  <h1>Redes e conectividade</h1>
+                  Switches, Wi-Fi corporativo, roteadores e cabeamento CAT6.
+                </td>
+                <td>
+                  <h1>Armazenamento e proteção</h1>
+                  NAS, nobreak senoidal, SSD e discos externos para backup.
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td class="celula-topo">
+            <span class="texto-rotulo">COMO TRABALHAMOS</span>
+          </td>
+          <td>
+            <h5>Rede com folga de 30% a 50%</h5>
+            Eletrocalhas com espaço livre e switches com portas sobrando, para
+            contratar gente sem trocar equipamento.<br /><br />
+            <h5>Tudo documentado</h5>
+            Entregamos o mapa de cabeamento, a tabela de IPs e as senhas de
+            administração ao dono da empresa.<br /><br />
+            <h5>Servidor do tamanho da necessidade</h5>
+            Servidor de entrada para domínio e aplicações, ou NAS quando o uso é
+            guardar e compartilhar arquivos.<br /><br />
+            <h5>Backup 3-2-1</h5>
+            Três cópias dos dados, duas mídias locais diferentes e uma cópia
+            criptografada na nuvem.
+          </td>
+        </tr>
+        <tr>
+          <td class="celula-topo">
+            <span class="texto-rotulo">ATENDIMENTO</span>
+          </td>
+          <td>
+            Segunda a sexta &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 8h às 18h<br />
+            Sábado
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            8h às 12h<br />
+            Pedidos pelo site &nbsp;&nbsp;&nbsp; Recebidos todos os dias
+          </td>
+        </tr>
+      </table>
     </div>
 
-    <table class="tabela-empresa">
-      <tr>
-        <td valign="top">
-          <font size="1" color="#ccc">QUEM SOMOS</font>
-        </td>
-        <td>
-          A SmartWeb é uma loja de informática voltada ao comércio e aos
-          escritórios. Vendemos pela internet e também montamos a rede interna
-          do cliente, do cabo ao backup.<br /><br />
-          <font color="#ccc">Trabalhamos com linhas para empresas (SMB), que trazem controle
-            de banda, segmentação por VLAN e garantia de balcão. Equipamento
-            doméstico fica fora do catálogo de redes.</font>
-        </td>
-      </tr>
-      <tr>
-        <td valign="top">
-          <font size="1" color="#ccc">O QUE VENDEMOS</font>
-        </td>
-        <td>
-          <table width="100%" border="1" cellpadding="10">
-            <tr>
-              <td>
-                <h1>Computadores e notebooks</h1>
-                Máquinas de trabalho para balcão, escritório e home office,
-                com monitor e mini PC.
-              </td>
-              <td>
-                <h1>Redes e conectividade</h1>
-                Switches, Wi-Fi corporativo, roteadores e cabeamento CAT6.
-              </td>
-              <td>
-                <h1>Armazenamento e proteção</h1>
-                NAS, nobreak senoidal, SSD e discos externos para backup.
-              </td>
-            </tr>
-          </table>
-        </td>
-      </tr>
-      <tr>
-        <td valign="top">
-          <font size="1" color="#ccc">COMO TRABALHAMOS</font>
-        </td>
-        <td>
-          <h5>Rede com folga de 30% a 50%</h5>
-          Eletrocalhas com espaço livre e switches com portas sobrando, para
-          contratar gente sem trocar equipamento.<br /><br />
-          <h5>Tudo documentado</h5>
-          Entregamos o mapa de cabeamento, a tabela de IPs e as senhas de
-          administração ao dono da empresa.<br /><br />
-          <h5>Servidor do tamanho da necessidade</h5>
-          Servidor de entrada para domínio e aplicações, ou NAS quando o uso é
-          guardar e compartilhar arquivos.<br /><br />
-          <h5>Backup 3-2-1</h5>
-          Três cópias dos dados, duas mídias locais diferentes e uma cópia
-          criptografada na nuvem.
-        </td>
-      </tr>
-      <tr>
-        <td valign="top">
-          <font size="1" color="#ccc">ATENDIMENTO</font>
-        </td>
-        <td>
-          Segunda a sexta &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 8h às 18h<br />
-          Sábado
-          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-          8h às 12h<br />
-          Pedidos pelo site &nbsp;&nbsp;&nbsp; Recebidos todos os dias
-        </td>
-      </tr>
-    </table>
-  </div>
+    <!-- PRODUTOS -->
+    <div id="produtos" style="display: none">
+      <input type="text" id="busca" placeholder="buscar..." oninput="busca()" />
+      <span class="filtro-linha" onclick="filtra('todas')"
+        >Todas as linhas</span
+      >
+      |
+      <span class="filtro-linha" onclick="filtra('comp')"
+        >Computadores e notebooks</span
+      >
+      |
+      <span class="filtro-linha" onclick="filtra('rede')"
+        >Redes e conectividade</span
+      >
+      |
+      <span class="filtro-linha" onclick="filtra('prot')"
+        >Armazenamento e proteção</span
+      >
+      <div id="resultadoBusca"></div>
+      <br />
+      <div id="catalogo"></div>
 
-  <!-- PRODUTOS -->
-  <div id="produtos" style="display: none">
-    <input type="text" id="busca" placeholder="buscar..." oninput="busca()" />
-    <span onclick="filtra('todas')" style="cursor: pointer; color: #ccc">Todas as linhas</span>
-    |
-    <span onclick="filtra('comp')" style="cursor: pointer; color: #ccc">Computadores e notebooks</span>
-    |
-    <span onclick="filtra('rede')" style="cursor: pointer; color: #ccc">Redes e conectividade</span>
-    |
-    <span onclick="filtra('prot')" style="cursor: pointer; color: #ccc">Armazenamento e proteção</span>
-    <div id="resultadoBusca"></div>
-    <br />
-    <div id="catalogo"></div>
-    <div style="clear: both"></div>
+      <div id="pedido">
+        <div class="pedido-cabecalho">
+          <h1>Meu pedido</h1>
+          <span><span id="qtdPedido">0</span> itens no pedido</span>
+        </div>
 
+        <div id="itensPedido"></div>
 
-    <div id="pedido">
+        <div class="pedido-total">
+          <span>Total</span>
+          <strong id="total">R$ 0,00</strong>
+        </div>
 
-      <div class="pedido-cabecalho">
-        <h1>Meu pedido</h1>
-        <span><span id="qtdPedido">0</span> itens no pedido</span>
+        <div class="botao" onclick="mostraAba('contato')">Solicitar pedido</div>
+
+        <div class="botao" onclick="limpar()">Limpar</div>
       </div>
-
-      <div id="itensPedido"></div>
-
-      <div class="pedido-total">
-        <span>Total</span>
-        <strong id="total">R$ 0,00</strong>
-      </div>
-
-      <div class="botao" onclick="mostraAba('contato')">
-        Solicitar pedido
-      </div>
-
-      <div class="botao" onclick="limpar()">
-        Limpar
-      </div>
-
     </div>
     <!-- CONTATO -->
     <div id="contato" style="display: none">
       <h1>Fale com a SmartWeb</h1>
-      <font color="#ccc">Dúvidas, orçamentos e pedidos.</font>
+      <span class="texto-claro">Dúvidas, orçamentos e pedidos.</span>
       <br /><br />
-      <table width="100%">
+      <table class="tabela-contato">
         <tr>
-          <td valign="top">
+          <td class="celula-topo">
             <form>
               <input type="text" id="nome" placeholder="Nome" /><br /><br />
               <input type="text" id="email" placeholder="Email" /><br /><br />
@@ -259,26 +266,33 @@
                 <option>Pedido de compra</option>
                 <option>Projeto de rede</option>
                 <option>Suporte e garantia</option>
-                <option>Outro assunto</option>
-              </select><br /><br />
+                <option>Outro assunto</option></select
+              ><br /><br />
               <textarea id="msg" placeholder="Mensagem"></textarea><br /><br />
               <button onclick="enviar()" class="botao">Montar mensagem</button>
             </form>
-            <div id="resultado" style="color: #ccc"></div>
+            <div id="resultado" class="resultado-contato"></div>
           </td>
-          <td valign="top">
-            <font size="1" color="#ccc">WHATSAPP</font><br />
+          <td class="celula-topo">
+            <span class="texto-rotulo">WHATSAPP</span>
             <span id="c-wa">(51) 99000-0000</span>
-            <span onclick="copiar('c-wa')" style="color: #ffeb3b; cursor: pointer">[copiar]</span><br /><br />
-            <font size="1" color="#ccc">TELEFONE</font><br />
+            <span class="copiar-contato" onclick="copiar('c-wa')">[copiar]</span
+            ><br /><br />
+            <span class="texto-rotulo">TELEFONE</span>
             <span id="c-wa">(51) 3000-0000</span>
-            <span onclick="copiar('c-tel')" style="color: #ffeb3b; cursor: pointer">[copiar]</span><br /><br />
-            <font size="1" color="#ccc">E-MAIL</font><br />
+            <span class="copiar-contato" onclick="copiar('c-tel')"
+              >[copiar]</span
+            ><br /><br />
+            <span class="texto-rotulo">E-MAIL</span>
             <span id="c-mail">contato@SmartWebinformatica.com.br</span>
-            <span onclick="copiar('c-mail')" style="color: #ffeb3b; cursor: pointer">[copiar]</span><br /><br />
-            <font color="#ccc">Respondemos em até um dia útil. Para projeto de rede, informe
+            <span class="copiar-contato" onclick="copiar('c-mail')"
+              >[copiar]</span
+            ><br /><br />
+            <span class="texto-claro">
+              Respondemos em até um dia útil. Para projeto de rede, informe
               quantos computadores, impressoras e pontos de Wi-Fi a empresa tem
-              hoje.</font>
+              hoje.
+            </span>
           </td>
         </tr>
       </table>
@@ -288,7 +302,10 @@
     <div id="faq" style="display: none">
       <h1>Perguntas frequentes</h1>
 
-      <h6 onmouseover="this.nextSibling.style.display = 'block'" onmouseout="this.nextSibling.style.display = 'none'">
+      <h6
+        onmouseover="this.nextSibling.style.display = 'block'"
+        onmouseout="this.nextSibling.style.display = 'none'"
+      >
         Como faço um pedido?
       </h6>
       <div class="resposta">
@@ -297,7 +314,10 @@
         pelo WhatsApp ou pelo e-mail da loja.
       </div>
 
-      <h6 onmouseover="this.nextSibling.style.display = 'block'" onmouseout="this.nextSibling.style.display = 'none'">
+      <h6
+        onmouseover="this.nextSibling.style.display = 'block'"
+        onmouseout="this.nextSibling.style.display = 'none'"
+      >
         Quais são as formas de pagamento?
       </h6>
       <div class="resposta">
@@ -305,7 +325,10 @@
         empresas com cadastro aprovado.
       </div>
 
-      <h6 onmouseover="this.nextSibling.style.display = 'block'" onmouseout="this.nextSibling.style.display = 'none'">
+      <h6
+        onmouseover="this.nextSibling.style.display = 'block'"
+        onmouseout="this.nextSibling.style.display = 'none'"
+      >
         Qual é o prazo de entrega?
       </h6>
       <div class="resposta">
@@ -313,7 +336,10 @@
         encomenda levam de 5 a 10 dias úteis, e avisamos o prazo no orçamento.
       </div>
 
-      <h6 onmouseover="this.nextSibling.style.display = 'block'" onmouseout="this.nextSibling.style.display = 'none'">
+      <h6
+        onmouseover="this.nextSibling.style.display = 'block'"
+        onmouseout="this.nextSibling.style.display = 'none'"
+      >
         Os produtos têm garantia e nota fiscal?
       </h6>
       <div class="resposta">
@@ -322,7 +348,10 @@
         informada na página de cada item.
       </div>
 
-      <h6 onmouseover="this.nextSibling.style.display = 'block'" onmouseout="this.nextSibling.style.display = 'none'">
+      <h6
+        onmouseover="this.nextSibling.style.display = 'block'"
+        onmouseout="this.nextSibling.style.display = 'none'"
+      >
         Vocês instalam a rede da minha empresa?
       </h6>
       <div class="resposta">
@@ -331,7 +360,10 @@
         equipamentos.
       </div>
 
-      <h6 onmouseover="this.nextSibling.style.display = 'block'" onmouseout="this.nextSibling.style.display = 'none'">
+      <h6
+        onmouseover="this.nextSibling.style.display = 'block'"
+        onmouseout="this.nextSibling.style.display = 'none'"
+      >
         Qual servidor eu devo comprar?
       </h6>
       <div class="resposta">
@@ -340,7 +372,10 @@
         indicamos um servidor em torre de entrada.
       </div>
 
-      <h6 onmouseover="this.nextSibling.style.display = 'block'" onmouseout="this.nextSibling.style.display = 'none'">
+      <h6
+        onmouseover="this.nextSibling.style.display = 'block'"
+        onmouseout="this.nextSibling.style.display = 'none'"
+      >
         Posso trocar um produto?
       </h6>
       <div class="resposta">
@@ -350,14 +385,13 @@
     </div>
 
     <br /><br /><br />
-    <div class="rodape" style="background: #f9f9f9; padding: 20px; color: #ddd; font-size: 10px">
-      <center>
+    <div class="rodape">
+      <div class="rodape-conteudo">
         <span id="anoAtual"></span>
         SmartWeb Informática. Site desenvolvido por Baré Tech Sistemas S.A.
         Produtos, preços e contatos são exemplos.
-      </center>
+      </div>
     </div>
     <script src="JS/app.js"></script>
-</body>
-
+  </body>
 </html>
