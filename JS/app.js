@@ -1,4 +1,6 @@
-var produtos = [
+"use strict";
+
+const produtos = [
   {
     nome: 'Notebook Pro 14", i5, 16 GB, SSD 512 GB',
     sku: "NB-PRO14",
@@ -85,196 +87,337 @@ var produtos = [
   },
 ];
 
-var carrinho = [];
-var linhaAtual = "todas";
+let carrinho = [];
+let linhaAtual = "todas";
 
+const moeda = (valor) =>
+  Number(valor).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const obter = (id) => document.getElementById(id);
+
+// Mantida global para compatibilidade com os controles que ainda chamam a função no HTML.
 function mostraAba(aba) {
-  document.getElementById("empresa").style.display = "none";
-  document.getElementById("produtos").style.display = "none";
-  document.getElementById("contato").style.display = "none";
-  document.getElementById("faq").style.display = "none";
-  document.getElementById(aba).style.display = "block";
+  ["empresa", "produtos", "contato", "faq"].forEach((id) => {
+    const secao = obter(id);
+    if (secao) secao.style.display = id === aba ? "block" : "none";
+  });
 }
 
 function montaCatalogo() {
-  var html = "";
-  var termo = document.getElementById("busca").value.toLowerCase().trim();
+  const catalogo = obter("catalogo");
+  if (!catalogo) return;
 
-  for (var i = 0; i < produtos.length; i++) {
+  const termo = (obter("busca")?.value || "").toLowerCase().trim();
+  catalogo.replaceChildren();
+  let encontrados = 0;
 
-    var correspondeCategoria =
-      linhaAtual == "todas" || produtos[i].linha == linhaAtual;
+  produtos.forEach((produto, indice) => {
+    const texto =
+      `${produto.nome} ${produto.desc} ${produto.sku}`.toLowerCase();
+    const correspondeCategoria =
+      linhaAtual === "todas" || produto.linha === linhaAtual;
+    if (!correspondeCategoria || !texto.includes(termo)) return;
+    encontrados++;
 
-    var textoProduto = (
-      produtos[i].nome + " " +
-      produtos[i].desc + " " +
-      produtos[i].sku
-    ).toLowerCase();
+    const card = document.createElement("article");
+    card.className = "card";
+    const imagemContainer = document.createElement("div");
+    imagemContainer.className = "card-imagem";
+    const imagem = document.createElement("img");
+    imagem.src = `IMG/${produto.sku}.png`;
+    imagem.alt = produto.nome;
+    imagem.loading = "lazy";
+    imagemContainer.append(imagem);
 
-    var correspondePesquisa = textoProduto.indexOf(termo) !== -1;
+    const conteudo = document.createElement("div");
+    conteudo.className = "card-conteudo";
+    const sku = document.createElement("span");
+    sku.className = "card-sku";
+    sku.textContent = produto.sku;
+    const titulo = document.createElement("h4");
+    titulo.textContent = produto.nome;
+    const descricao = document.createElement("p");
+    descricao.className = "card-descricao";
+    descricao.textContent = produto.desc;
 
-    if (correspondeCategoria && correspondePesquisa) {
+    const precoContainer = document.createElement("div");
+    precoContainer.className = "card-preco";
+    const preco = document.createElement("strong");
+    preco.textContent = moeda(produto.preco);
+    const parcelas = document.createElement("small");
+    parcelas.textContent = `ou 10x de ${moeda(Number(produto.preco) / 10)}`;
+    precoContainer.append(preco, parcelas);
 
-      var preco = Number(produtos[i].preco);
+    const botao = document.createElement("button");
+    botao.type = "button";
+    botao.className = "botao";
+    botao.textContent = "Adicionar ao pedido";
+    botao.setAttribute("aria-label", `Adicionar ${produto.nome} ao pedido`);
+    botao.addEventListener("click", () => adiciona(indice, botao));
 
-      html += "<div class='card'>";
-      html += "<div class='card-imagem'>";
-      html += "<img src='IMG/" + produtos[i].sku + ".png' alt='" + produtos[i].nome + "'>";
-      html += "</div>";
-
-      html += "<div class='card-conteudo'>";
-      html += "<span class='card-sku'>" + produtos[i].sku + "</span>";
-      html += "<h4>" + produtos[i].nome + "</h4>";
-      html += "<p class='card-descricao'>" + produtos[i].desc + "</p>";
-
-      html += "<div class='card-preco'>";
-      html += "<strong>" + preco.toLocaleString('pt-BR', {
-        style: 'currency',
-        currency: 'BRL'
-      }) + "</strong>";
-      html += "<small>ou 10x de " + (preco / 10).toLocaleString('pt-BR', {
-        style: 'currency',
-        currency: 'BRL'
-      }) + "</small>";
-      html += "</div>";
-
-      html += "<div class='botao' onclick='adiciona(" + i + ", this)'>Adicionar ao pedido</div>";
-      html += "</div></div>";
-    }
-  }
-
-  if (html === "") {
-    html = "<p>Nenhum produto encontrado.</p>";
-  }
-
-  document.getElementById("catalogo").innerHTML = html;
-}
-
-function filtra(l) {
-  linhaAtual = l;
-  montaCatalogo();
-}
-function busca() {
-  var termo = document.getElementById("busca").value;
-  var resultado = document.getElementById("resultadoBusca");
-
-  resultado.textContent = "Você digitou: " + termo;
-
-  montaCatalogo();
-}
-
-function adiciona(i, botao) {
-  var produto = produtos[i];
-
-  var existente = carrinho.find(function (item) {
-    return item.sku === produto.sku;
+    conteudo.append(sku, titulo, descricao, precoContainer, botao);
+    card.append(imagemContainer, conteudo);
+    catalogo.append(card);
   });
 
-  if (existente) {
-    existente.quantidade++;
-  } else {
-    carrinho.push({
-      ...produto,
-      quantidade: 1
-    });
+  if (encontrados === 0) {
+    const mensagem = document.createElement("p");
+    mensagem.textContent = "Nenhum produto encontrado.";
+    catalogo.append(mensagem);
   }
+}
 
+function filtra(linha) {
+  linhaAtual = linha;
+  montaCatalogo();
+}
+
+function busca() {
+  const termo = obter("busca")?.value || "";
+  const resultado = obter("resultadoBusca");
+  if (resultado) resultado.textContent = termo ? `Você digitou: ${termo}` : "";
+  montaCatalogo();
+}
+
+function adiciona(indice, botao) {
+  const produto = produtos[indice];
+  if (!produto) return;
+  const existente = carrinho.find((item) => item.sku === produto.sku);
+  if (existente) existente.quantidade++;
+  else carrinho.push({ ...produto, quantidade: 1 });
   atualizaCarrinho();
 
-  botao.textContent = "Adicionado";
-  botao.style.background = "#198754";
-
-  setTimeout(function () {
-    botao.textContent = "Adicionar ao pedido";
-    botao.style.background = "";
-  }, 1200);
+  if (botao) {
+    const textoOriginal = botao.textContent;
+    botao.textContent = "Adicionado";
+    botao.classList.add("adicionado");
+    botao.disabled = true;
+    window.setTimeout(() => {
+      botao.textContent = textoOriginal;
+      botao.classList.remove("adicionado");
+      botao.disabled = false;
+    }, 1200);
+  }
 }
+
 function limpar() {
   carrinho = [];
   atualizaCarrinho();
 }
+
 function alterarQuantidade(sku, variacao) {
-  var produto = carrinho.find(function (item) {
-    return item.sku === sku;
-  });
-
+  const produto = carrinho.find((item) => item.sku === sku);
   if (!produto) return;
-
   produto.quantidade += variacao;
-
-  if (produto.quantidade <= 0) {
-    carrinho = carrinho.filter(function (item) {
-      return item.sku !== sku;
-    });
-  }
+  if (produto.quantidade <= 0)
+    carrinho = carrinho.filter((item) => item.sku !== sku);
   atualizaCarrinho();
 }
+
 function atualizaCarrinho() {
-  var html = "";
+  const itensPedido = obter("itensPedido");
+  if (!itensPedido) return;
+  itensPedido.replaceChildren();
 
-  var quantidadeTotal = carrinho.reduce(function (soma, item) {
-    return soma + item.quantidade;
-  }, 0);
+  const quantidadeTotal = carrinho.reduce(
+    (soma, item) => soma + item.quantidade,
+    0,
+  );
+  const total = carrinho.reduce(
+    (soma, item) => soma + Number(item.preco) * item.quantidade,
+    0,
+  );
 
-  var total = carrinho.reduce(function (soma, item) {
-    return soma + Number(item.preco) * item.quantidade;
-  }, 0);
+  carrinho.forEach((item) => {
+    const linha = document.createElement("div");
+    linha.className = "item-pedido";
+    const info = document.createElement("div");
+    info.className = "item-info";
+    const nome = document.createElement("strong");
+    nome.textContent = item.nome;
+    const sku = document.createElement("small");
+    sku.textContent = item.sku;
+    info.append(nome, sku);
 
-  carrinho.forEach(function (item) {
-    var subtotal = Number(item.preco) * item.quantidade;
+    const controles = document.createElement("div");
+    controles.className = "item-controle";
+    const diminuir = document.createElement("button");
+    diminuir.type = "button";
+    diminuir.textContent = "−";
+    diminuir.setAttribute("aria-label", `Diminuir quantidade de ${item.nome}`);
+    diminuir.addEventListener("click", () => alterarQuantidade(item.sku, -1));
+    const quantidade = document.createElement("span");
+    quantidade.textContent = item.quantidade;
+    const aumentar = document.createElement("button");
+    aumentar.type = "button";
+    aumentar.textContent = "+";
+    aumentar.setAttribute("aria-label", `Aumentar quantidade de ${item.nome}`);
+    aumentar.addEventListener("click", () => alterarQuantidade(item.sku, 1));
+    controles.append(diminuir, quantidade, aumentar);
 
-    html += `
-      <div class="item-pedido">
-        <div class="item-info">
-          <strong>${item.nome}</strong>
-          <small>${item.sku}</small>
-        </div>
-
-        <div class="item-controle">
-          <button onclick="alterarQuantidade('${item.sku}', -1)">−</button>
-          <span>${item.quantidade}</span>
-          <button onclick="alterarQuantidade('${item.sku}', 1)">+</button>
-        </div>
-
-        <strong>
-          ${subtotal.toLocaleString("pt-BR", {
-      style: "currency",
-      currency: "BRL"
-    })}
-        </strong>
-      </div>
-    `;
+    const subtotal = document.createElement("strong");
+    subtotal.textContent = moeda(Number(item.preco) * item.quantidade);
+    linha.append(info, controles, subtotal);
+    itensPedido.append(linha);
   });
-  document.getElementById("itensPedido").innerHTML = html;
-  document.getElementById("qtdPedido").textContent = quantidadeTotal;
-  document.getElementById("qtd").textContent = quantidadeTotal;
 
-  document.getElementById("total").textContent =
-    total.toLocaleString("pt-BR", {
-      style: "currency",
-      currency: "BRL"
+  if (obter("qtdPedido")) obter("qtdPedido").textContent = quantidadeTotal;
+  if (obter("qtd")) obter("qtd").textContent = quantidadeTotal;
+  if (obter("total")) obter("total").textContent = moeda(total);
+}
+
+function enviar(evento) {
+  if (evento) evento.preventDefault();
+  const nome = obter("nome")?.value.trim() || "";
+  const email = obter("email")?.value.trim() || "";
+  const mensagem = obter("msg")?.value.trim() || "";
+  const resultado = obter("resultado");
+  const erros = [];
+
+  if (!nome) erros.push("Informe seu nome.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+    erros.push("Informe um e-mail válido.");
+  if (!mensagem) erros.push("Informe sua mensagem.");
+
+  if (resultado) {
+    resultado.replaceChildren();
+    if (erros.length) {
+      resultado.classList.add("erro-validacao");
+      resultado.setAttribute("role", "alert");
+      const lista = document.createElement("ul");
+      erros.forEach((erro) => {
+        const item = document.createElement("li");
+        item.textContent = erro;
+        lista.append(item);
+      });
+      resultado.append(lista);
+      return false;
+    }
+
+    resultado.classList.remove("erro-validacao");
+    resultado.setAttribute("role", "status");
+    const assunto = obter("assunto")?.value || "Contato";
+    const textoPedido = carrinho.length
+      ? `\n\nItens do pedido:\n${carrinho.map((item) => `${item.quantidade}x ${item.nome} - ${moeda(Number(item.preco) * item.quantidade)}`).join("\n")}\nTotal: ${moeda(carrinho.reduce((soma, item) => soma + Number(item.preco) * item.quantidade, 0))}`
+      : "";
+    resultado.textContent = `Mensagem montada com sucesso!\nNome: ${nome}\nE-mail: ${email}\nAssunto: ${assunto}\nMensagem: ${mensagem}${textoPedido}`;
+  }
+  return true;
+}
+
+async function copiar(id) {
+  const elemento = obter(id);
+  if (!elemento) return;
+  const texto = elemento.textContent.trim();
+  try {
+    await navigator.clipboard.writeText(texto);
+    elemento.setAttribute("aria-label", `${texto} copiado`);
+  } catch (erro) {
+    // Fallback para ambientes sem acesso à Clipboard API.
+    const temporario = document.createElement("textarea");
+    temporario.value = texto;
+    temporario.setAttribute("readonly", "");
+    temporario.style.position = "absolute";
+    temporario.style.left = "-9999px";
+    document.body.append(temporario);
+    temporario.select();
+    document.execCommand("copy");
+    temporario.remove();
+  }
+}
+
+function prepararControlesTeclado() {
+  // Converte elementos visuais com ações em botões reais, sem alterar seus textos.
+  document
+    .querySelectorAll(
+      "#menu .aba, #empresa .botao, #pedido > .botao, .topo-pedido",
+    )
+    .forEach((elemento) => {
+      if (elemento.tagName === "BUTTON") return;
+      const botao = document.createElement("button");
+      botao.type = "button";
+      botao.className = elemento.className;
+      botao.innerHTML = elemento.innerHTML;
+      const acao = elemento.getAttribute("onclick") || "";
+      botao.addEventListener("click", () => {
+        const aba = acao.match(
+          /mostraAba\(['"](empresa|produtos|contato|faq)['"]\)/,
+        );
+        if (aba) mostraAba(aba[1]);
+        else if (acao.includes("limpar()")) limpar();
+      });
+      elemento.replaceWith(botao);
     });
-}
-function enviar() {
-  var nome = document.getElementById("nome").value;
-  var email = document.getElemetById("email").value;
-  var msg = document.getElementById("msg").value;
-  if (nome == "") {
-    alert("ERRO!!!");
-  }
-  if ((email.indexOf("@") = -1)) {
-    alert("ERRO NO EMAIL");
-  }
-  if (msg == "") alert("ERRO");
-  document.getElementById("resultado").innerHTML =
-    "Nome: " + nome + "<br>Email: " + email + "<br>Mensagem: " + msg;
+
+  document.querySelectorAll(".filtro-linha").forEach((elemento) => {
+    if (elemento.tagName === "BUTTON") return;
+    const acao = elemento.getAttribute("onclick") || "";
+    const filtro = acao.match(/filtra\(['"](todas|comp|rede|prot)['"]\)/);
+    const botao = document.createElement("button");
+    botao.type = "button";
+    botao.className = elemento.className;
+    botao.textContent = elemento.textContent;
+    if (filtro) botao.addEventListener("click", () => filtra(filtro[1]));
+    elemento.replaceWith(botao);
+  });
+
+  document.querySelectorAll(".copiar-contato").forEach((elemento) => {
+    const acao = elemento.getAttribute("onclick") || "";
+    const alvo = acao.match(/copiar\(['"]([^'"]+)['"]\)/)?.[1];
+    const botao = document.createElement("button");
+    botao.type = "button";
+    botao.className = elemento.className;
+    botao.textContent = elemento.textContent;
+    botao.addEventListener("click", () => copiar(alvo));
+    elemento.replaceWith(botao);
+  });
+
+  // Transforma cada pergunta do FAQ em um controle expansível por mouse e teclado.
+  document.querySelectorAll("#faq h6").forEach((pergunta, indice) => {
+    const resposta = pergunta.nextElementSibling;
+    if (!resposta || !resposta.classList.contains("resposta")) return;
+    const botao = document.createElement("button");
+    botao.type = "button";
+    botao.className = "faq-pergunta";
+    botao.textContent = pergunta.textContent.trim();
+    botao.setAttribute("aria-expanded", "false");
+    botao.setAttribute("aria-controls", `faq-resposta-${indice}`);
+    resposta.id = `faq-resposta-${indice}`;
+    resposta.hidden = true;
+    botao.addEventListener("click", () => {
+      const abrir = botao.getAttribute("aria-expanded") !== "true";
+      botao.setAttribute("aria-expanded", String(abrir));
+      resposta.hidden = !abrir;
+    });
+    pergunta.replaceWith(botao);
+  });
+
+  const formulario = document.querySelector("#contato form");
+  if (formulario) formulario.addEventListener("submit", enviar);
+  const buscaCampo = obter("busca");
+  if (buscaCampo) buscaCampo.addEventListener("input", busca);
 }
 
-function copiar(id) {
-  document.execCommand("copy");
-  alert("copiado");
+function inicializar() {
+  prepararControlesTeclado();
+  montaCatalogo();
+  atualizaCarrinho();
+  if (obter("anoAtual"))
+    obter("anoAtual").textContent = `© ${new Date().getFullYear()} `;
 }
 
-window.onload = montaCatalogo();
-document.getElementById("anoAtual").textContent =
-  "© " + new Date().getFullYear();
+// Mantém as funções acessíveis caso algum HTML antigo ainda as invoque.
+window.mostraAba = mostraAba;
+window.filtra = filtra;
+window.busca = busca;
+window.adiciona = adiciona;
+window.limpar = limpar;
+window.alterarQuantidade = alterarQuantidade;
+window.atualizaCarrinho = atualizaCarrinho;
+window.enviar = enviar;
+window.copiar = copiar;
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", inicializar);
+} else {
+  inicializar();
+}

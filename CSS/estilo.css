@@ -2,7 +2,11 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  outline: none !important;
+}
+/* Indicador visual de foco para navegação por teclado */
+:focus-visible {
+  outline: 2px solid #3b7fc0;
+  outline-offset: 3px;
 }
 body {
   width: 100%;
@@ -600,5 +604,12 @@ textarea {
 
 .copiar-contato {
   color: #ffeb3b;
+  cursor: pointer;
+}
+#menu .aba {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  border: none;
   cursor: pointer;
 }
