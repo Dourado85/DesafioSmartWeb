@@ -219,21 +219,25 @@
         placeholder="buscar..."
         autocomplete="off"
       />
-      <span class="filtro-linha" onclick="filtra('todas')"
-        >Todas as linhas</span
-      >
+      <span class="filtro-linha" onclick="filtra('todas')">
+        Todas as linhas
+        <span class="contador-linha" data-contador="todas">0</span>
+      </span>
       |
-      <span class="filtro-linha" onclick="filtra('comp')"
-        >Computadores e notebooks</span
-      >
+      <span class="filtro-linha" onclick="filtra('comp')">
+        Computadores e notebooks
+        <span class="contador-linha" data-contador="comp">0</span>
+      </span>
       |
-      <span class="filtro-linha" onclick="filtra('rede')"
-        >Redes e conectividade</span
-      >
+      <span class="filtro-linha" onclick="filtra('rede')">
+        Redes e conectividade
+        <span class="contador-linha" data-contador="rede">0</span>
+      </span>
       |
-      <span class="filtro-linha" onclick="filtra('prot')"
-        >Armazenamento e proteção</span
-      >
+      <span class="filtro-linha" onclick="filtra('prot')">
+        Armazenamento e proteção
+        <span class="contador-linha" data-contador="prot">0</span>
+      </span>
       <div id="resultadoBusca"></div>
       <br />
       <div id="catalogo"></div>

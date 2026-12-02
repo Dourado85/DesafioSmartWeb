@@ -1081,3 +1081,24 @@ textarea:focus-visible {
   color: #f1f5f9;
   margin: 4px 0;
 }
+
+/* Funcionalidade extra: contadores de produtos por categoria */
+.filtro-linha {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.contador-linha {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 50%;
+  background-color: #e0ebf0;
+  color: #0a62a8;
+  font-size: 12px;
+  font-weight: bold;
+}

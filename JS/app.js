@@ -94,6 +94,24 @@ const moeda = (valor) =>
   Number(valor).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const obter = (id) => document.getElementById(id);
 
+//Funcionalidade Extra - Contador de Itesn por Linha
+
+function atualizaContadoresLinha() {
+  const contagens = {
+    todas: produtos.length,
+    comp: produtos.filter((produto) => produto.linha === "comp").length,
+    rede: produtos.filter((produto) => produto.linha === "rede").length,
+    prot: produtos.filter((produto) => produto.linha === "prot").length,
+  };
+
+  Object.entries(contagens).forEach(([linha, quantidade]) => {
+    const contador = document.querySelector(`[data-contador="${linha}"]`);
+
+    if (contador) {
+      contador.textContent = quantidade;
+    }
+  });
+}
 // Mantida global para compatibilidade com os controles que ainda chamam a função no HTML.
 function mostraAba(aba) {
   ["empresa", "produtos", "contato", "faq"].forEach((id) => {
@@ -402,7 +420,7 @@ function prepararControlesTeclado() {
     const botao = document.createElement("button");
     botao.type = "button";
     botao.className = elemento.className;
-    botao.textContent = elemento.textContent;
+    botao.append(...elemento.childNodes);
     if (filtro) botao.addEventListener("click", () => filtra(filtro[1]));
     elemento.replaceWith(botao);
   });
@@ -446,12 +464,12 @@ function prepararControlesTeclado() {
 
 function inicializar() {
   prepararControlesTeclado();
+  atualizaContadoresLinha();
   montaCatalogo();
   atualizaCarrinho();
   if (obter("anoAtual"))
     obter("anoAtual").textContent = `© ${new Date().getFullYear()} `;
 }
-
 // Mantém as funções acessíveis caso algum HTML antigo ainda as invoque.
 window.mostraAba = mostraAba;
 window.filtra = filtra;
