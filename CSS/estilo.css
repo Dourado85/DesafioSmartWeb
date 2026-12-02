@@ -613,3 +613,164 @@ textarea {
   border: none;
   cursor: pointer;
 }
+
+/* SW-007 — compatibilidade visual com os controles acessíveis criados pelo JS */
+#menu .aba,
+.topo-pedido,
+#empresa .botao,
+#pedido > .botao,
+.filtro-linha,
+.copiar-contato,
+.faq-pergunta {
+  font: inherit;
+  cursor: pointer;
+}
+
+#menu .aba {
+  text-align: center;
+  color: #3b7fc0;
+  background: #eee;
+  border: 0;
+}
+
+#menu .aba:hover,
+#menu .aba:focus-visible {
+  background: #0a62a8;
+  color: #fff;
+}
+
+.topo-pedido {
+  border: 0;
+  background: transparent;
+  color: #3b7fc0;
+  text-align: right;
+  white-space: nowrap;
+  padding: 8px 10px;
+}
+
+#empresa .botao,
+#pedido > .botao,
+#catalogo .card .botao {
+  display: inline-block;
+  border: 1px solid transparent;
+  font: inherit;
+}
+
+#empresa .botao-orcamento {
+  background: #fff;
+  color: #b38b00;
+  border: 1px solid #ffeb3b;
+}
+
+.filtro-linha {
+  display: inline-block;
+  padding: 7px 10px;
+  margin: 4px 6px 12px 0;
+  border: 1px solid #b8c5cc;
+  border-radius: 4px;
+  background: #f5f7f8;
+  color: #334155;
+}
+
+.filtro-linha:hover,
+.filtro-linha:focus-visible {
+  background: #e0ebf0;
+  color: #0a4773;
+}
+
+.copiar-contato {
+  display: inline-block;
+  padding: 4px 8px;
+  border: 1px solid #b8c5cc;
+  border-radius: 4px;
+  background: #f5f7f8;
+  color: #174b70;
+}
+
+.faq-pergunta {
+  display: block;
+  width: 100%;
+  margin: 16px 0 8px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5da;
+  border-radius: 4px;
+  background: #f5f7f8;
+  color: #334155;
+  text-align: left;
+  font-weight: bold;
+}
+
+.faq-pergunta[aria-expanded="true"] {
+  background: #e0ebf0;
+}
+
+#faq .resposta:not([hidden]) {
+  display: block;
+  padding: 8px 12px;
+  color: #52616a;
+}
+
+.rotulo-busca,
+#contato label {
+  display: inline-block;
+  margin: 6px 0;
+  color: #52616a;
+  font-weight: 600;
+}
+
+#contato input,
+#contato textarea,
+#contato select,
+#produtos #busca {
+  max-width: 100%;
+  min-height: 38px;
+  padding: 8px 10px;
+  color: #263238;
+  background: #fff;
+  border: 1px solid #9aaab3;
+  border-radius: 4px;
+}
+
+#contato textarea {
+  min-height: 110px;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #0a62a8;
+  outline-offset: 3px;
+}
+
+.botao.adicionado {
+  background: #198754 !important;
+  color: #fff;
+}
+
+#resultado[role="alert"],
+#resultado.erro-validacao {
+  color: #9b1c1c;
+  background: #fff1f1;
+  border-left: 4px solid #b42318;
+  padding: 10px;
+  margin-top: 10px;
+}
+
+#resultado[role="status"] {
+  white-space: pre-line;
+  color: #14532d;
+  padding: 10px;
+  margin-top: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
