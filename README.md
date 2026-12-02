@@ -26,12 +26,12 @@ O desenvolvimento será realizado de forma incremental, com registro das correç
 
 ### 👥 Integrantes da equipe
 
-| Integrante                  | Matrícula   |
-| --------------------------- | ----------- |
-| Gabriela                    | A preencher |
-| George Dourado Matos Freire | 2026.15.139 |
-| Ítalo Augusto               | A preencher |
-| Marcos                      | A preencher |
+| Integrante        | Matrícula   |
+| ----------------- | ----------- |
+| Gabriela Oliveira | 2026.15.47  |
+| George Dourado    | 2026.15.139 |
+| Ítalo Augusto     | 2026.15.99  |
+| Marcos Eliabe     | 2026.15.156 |
 
 ---
 
