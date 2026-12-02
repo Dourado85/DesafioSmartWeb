@@ -256,83 +256,94 @@
         <div class="botao" onclick="limpar()">Limpar</div>
       </div>
     </div>
+
     <!-- CONTATO -->
     <div id="contato" style="display: none">
-      <h1>Fale com a SmartWeb</h1>
-      <span class="texto-claro">Dúvidas, orçamentos e pedidos.</span>
-      <br /><br />
-      <table class="tabela-contato">
-        <tr>
-          <td class="celula-topo">
-            <form>
-              <label for="nome">Nome</label><br />
-              <input
-                type="text"
-                id="nome"
-                name="nome"
-                placeholder="Nome"
-                autocomplete="name"
-                required
-              /><br /><br />
-              <label for="email">E-mail</label><br />
-              <input
-                type="email"
-                id="email"
-                name="email"
-                placeholder="Email"
-                autocomplete="email"
-                required
-              /><br /><br />
-              <label for="assunto">Assunto</label><br />
-              <select id="assunto" name="assunto">
-                <option>Orçamento</option>
-                <option>Pedido de compra</option>
-                <option>Projeto de rede</option>
-                <option>Suporte e garantia</option>
-                <option>Outro assunto</option></select
-              ><br /><br />
-              <label for="msg">Mensagem</label><br />
-              <textarea
-                id="msg"
-                name="mensagem"
-                placeholder="Mensagem"
-                required
-              ></textarea
-              ><br /><br />
-              <button type="submit" class="botao">Montar mensagem</button>
-            </form>
-            <div
-              id="resultado"
-              class="resultado-contato"
-              aria-live="polite"
-              aria-atomic="true"
-            ></div>
-          </td>
-          <td class="celula-topo">
+      <div class="contato-cabecalho">
+        <h1>Fale com a SmartWeb</h1>
+        <span class="texto-claro">Dúvidas, orçamentos e pedidos.</span>
+      </div>
+
+      <div class="contato-layout">
+        <div class="contato-formulario">
+          <form>
+            <label for="nome">Nome</label>
+            <input
+              type="text"
+              id="nome"
+              name="nome"
+              placeholder="Nome"
+              autocomplete="name"
+              required
+            />
+
+            <label for="email">E-mail</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Email"
+              autocomplete="email"
+              required
+            />
+
+            <label for="assunto">Assunto</label>
+            <select id="assunto" name="assunto">
+              <option>Orçamento</option>
+              <option>Pedido de compra</option>
+              <option>Projeto de rede</option>
+              <option>Suporte e garantia</option>
+              <option>Outro assunto</option>
+            </select>
+
+            <label for="msg">Mensagem</label>
+            <textarea
+              id="msg"
+              name="mensagem"
+              placeholder="Mensagem"
+              required
+            ></textarea>
+
+            <button type="submit" class="botao">Montar mensagem</button>
+          </form>
+
+          <div
+            id="resultado"
+            class="resultado-contato"
+            aria-live="polite"
+            aria-atomic="true"
+          ></div>
+        </div>
+
+        <div class="contato-informacoes">
+          <div class="contato-item">
             <span class="texto-rotulo">WHATSAPP</span>
             <span id="c-wa">(51) 99000-0000</span>
-            <span class="copiar-contato" onclick="copiar('c-wa')">[copiar]</span
-            ><br /><br />
+            <span class="copiar-contato" onclick="copiar('c-wa')">Copiar</span>
+          </div>
+
+          <div class="contato-item">
             <span class="texto-rotulo">TELEFONE</span>
             <span id="c-tel">(51) 3000-0000</span>
-            <span class="copiar-contato" onclick="copiar('c-tel')"
-              >[copiar]</span
-            ><br /><br />
+            <span class="copiar-contato" onclick="copiar('c-tel')">Copiar</span>
+          </div>
+
+          <div class="contato-item">
             <span class="texto-rotulo">E-MAIL</span>
             <span id="c-mail">contato@SmartWebinformatica.com.br</span>
             <span class="copiar-contato" onclick="copiar('c-mail')"
-              >[copiar]</span
-            ><br /><br />
-            <span class="texto-claro">
-              Respondemos em até um dia útil. Para projeto de rede, informe
-              quantos computadores, impressoras e pontos de Wi-Fi a empresa tem
-              hoje.
-            </span>
-          </td>
-        </tr>
-      </table>
-    </div>
+              >Copiar</span
+            >
+          </div>
 
+          <p class="texto-claro">
+            Respondemos em até um dia útil. Para projeto de rede, informe
+            quantos computadores, impressoras e pontos de Wi-Fi a empresa tem
+            hoje.
+          </p>
+        </div>
+      </div>
+    </div>
     <!-- FAQ -->
     <div id="faq" style="display: none">
       <h1>Perguntas frequentes</h1>

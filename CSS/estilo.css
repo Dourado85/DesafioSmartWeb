@@ -59,22 +59,6 @@ h1 {
   font-size: 22px;
   color: #ddd;
 }
-.titulo {
-  font-size: 18px !important;
-  color: #aaa !important;
-}
-.verde {
-  width: 10px;
-  height: 10px;
-  background: green;
-  display: inline-block;
-}
-.vermelho {
-  width: 10px;
-  height: 10px;
-  background: red;
-  display: inline-block;
-}
 .resposta {
   display: none;
   color: #ccc;
@@ -137,12 +121,6 @@ textarea {
   max-width: 1100px;
   height: 100%;
   margin: 0 auto;
-}
-
-.topo-pedido {
-  text-align: right;
-  white-space: nowrap;
-  padding-right: 10px;
 }
 /* Ajustes de espaçamento e responsividade da área de produtos */
 
@@ -507,11 +485,6 @@ textarea {
 .texto-descricao {
   color: #bbb;
 }
-.botao-orcamento {
-  background: #fff;
-  color: #ffeb3b;
-  border: 1px solid #ffeb3b;
-}
 .texto-rotulo {
   font-size: 10px;
   color: #ccc;
@@ -568,16 +541,6 @@ textarea {
 }
 
 /* SW-002 - Separação entre estrutura e apresentação */
-.topo-pedido {
-  color: #3b7fc0;
-  cursor: pointer;
-}
-
-.filtro-linha {
-  color: #ccc;
-  cursor: pointer;
-}
-
 .tabela-categorias {
   width: 100%;
   border: 1px solid #999;
@@ -600,11 +563,6 @@ textarea {
 .tabela-rotulo,
 .celula-topo {
   vertical-align: top;
-}
-
-.copiar-contato {
-  color: #ffeb3b;
-  cursor: pointer;
 }
 #menu .aba {
   font-family: inherit;
@@ -772,5 +730,148 @@ textarea:focus-visible {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* SW-019 - Layout da tela Contato */
+
+#contato {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 32px max(24px, calc((100% - 1160px) / 2));
+  background: #edf2f3;
+  color: #101820;
+  font-family: Arial, sans-serif;
+}
+
+#contato .contato-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  gap: 20px;
+}
+
+#contato h1 {
+  color: #101820;
+  font-size: 30px;
+}
+
+#contato .contato-cabecalho .texto-claro {
+  color: #52616a;
+  font-size: 15px;
+}
+
+#contato .contato-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+#contato .contato-formulario {
+  padding: 24px 20px;
+  background: #fff;
+  border: 1px solid #d5dadd;
+  border-radius: 7px;
+}
+
+#contato form label {
+  display: block;
+  margin: 0 0 9px;
+  color: #101820;
+  font-weight: 600;
+}
+
+#contato form input,
+#contato form select,
+#contato form textarea {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  margin-bottom: 20px;
+  padding: 10px 12px;
+  color: #263238;
+  background: #edf2f3;
+  border: 1px solid #d0d9dc;
+  border-radius: 6px;
+  font: inherit;
+}
+
+#contato form textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+#contato form button.botao {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px;
+  background: #0563a5;
+  color: #fff;
+  border: 0;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#contato form button.botao:hover {
+  background: #034e83;
+}
+
+#contato .contato-informacoes {
+  color: #101820;
+}
+
+#contato .contato-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid #d0d9dc;
+}
+
+#contato .contato-item .texto-rotulo {
+  grid-column: 1 / -1;
+  color: #52616a;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+#contato .contato-item > span:nth-child(2) {
+  overflow-wrap: anywhere;
+  color: #101820;
+}
+
+#contato .copiar-contato {
+  padding: 9px 12px;
+  background: #f5f7f8;
+  color: #0563a5;
+  border: 1px solid #0563a5;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#contato .contato-informacoes > p {
+  margin-top: 28px;
+  color: #52616a;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+  #contato .contato-layout {
+    grid-template-columns: 1fr;
+  }
+
+  #contato .contato-cabecalho {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  #contato h1 {
+    font-size: 25px;
   }
 }
