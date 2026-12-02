@@ -265,6 +265,46 @@ function atualizaCarrinho() {
   if (obter("total")) obter("total").textContent = moeda(total);
 }
 
+// SW-020 - Integração entre Carrinho e Contato
+function solicitarPedido() {
+  if (carrinho.length === 0) {
+    mostraAba("contato");
+    const resultado = obter("resultado");
+
+    if (resultado) {
+      resultado.textContent = "Adicione pelo menos um produto ao pedido.";
+    }
+    return;
+  }
+
+  const assunto = obter("assunto");
+  const mensagem = obter("msg");
+
+  const total = carrinho.reduce(
+    (soma, item) => soma + Number(item.preco) * item.quantidade,
+    0,
+  );
+
+  const itens = carrinho.map(
+    (item) =>
+      `${item.quantidade}x ${item.nome}\n` +
+      `Descrição: ${item.desc}\n` +
+      `Subtotal: ${moeda(Number(item.preco) * item.quantidade)}`,
+  );
+
+  assunto.value = "Pedido de compra";
+
+  mensagem.value =
+    "Olá! Gostaria de solicitar o seguinte pedido:\n\n" +
+    itens.join("\n\n") +
+    `\n\nTotal do pedido: ${moeda(total)}`;
+
+  // Limpa o carrinho após transferir os dados.
+  carrinho = [];
+  atualizaCarrinho();
+
+  mostraAba("contato");
+}
 function enviar(evento) {
   if (evento) evento.preventDefault();
   const nome = obter("nome")?.value.trim() || "";
@@ -338,12 +378,19 @@ function prepararControlesTeclado() {
       botao.className = elemento.className;
       botao.innerHTML = elemento.innerHTML;
       const acao = elemento.getAttribute("onclick") || "";
+
       botao.addEventListener("click", () => {
         const aba = acao.match(
           /mostraAba\(['"](empresa|produtos|contato|faq)['"]\)/,
         );
-        if (aba) mostraAba(aba[1]);
-        else if (acao.includes("limpar()")) limpar();
+
+        if (botao.parentElement?.id === "pedido" && aba?.[1] === "contato") {
+          solicitarPedido();
+        } else if (aba) {
+          mostraAba(aba[1]);
+        } else if (acao.includes("limpar()")) {
+          limpar();
+        }
       });
       elemento.replaceWith(botao);
     });
@@ -413,6 +460,7 @@ window.adiciona = adiciona;
 window.limpar = limpar;
 window.alterarQuantidade = alterarQuantidade;
 window.atualizaCarrinho = atualizaCarrinho;
+window.solicitarPedido = solicitarPedido;
 window.enviar = enviar;
 window.copiar = copiar;
 
